@@ -42,7 +42,7 @@ that are imported into R.
 
 ``` r
 if (!require("BiocManager", quietly = TRUE))
-    install.packages("BiocManager")))
+    install.packages("BiocManager")
 
 BiocManager::install("XeniumIO")
 ```
@@ -160,7 +160,7 @@ R using the `import` method for the `TENxXenium` class.
 
 First, we cache the ~12 MB file to avoid downloading it multiple times
 (via
-*[BiocFileCache](https://bioconductor.org/packages/3.22/BiocFileCache)*).
+*[BiocFileCache](https://bioconductor.org/packages/3.24/BiocFileCache)*).
 
 ``` r
 zipfile <- paste0(
@@ -205,7 +205,8 @@ TENxXenium(xeniumOut = outfold) |>
 #> colData names(13): cell_id transcript_counts ... segmentation_method sample_id
 #> reducedDimNames(0):
 #> mainExpName: Gene Expression
-#> altExpNames(5): Deprecated Codeword Genomic Control Negative Control Codeword Negative Control Probe Unassigned Codeword
+#> altExpNames(5): Deprecated Codeword Genomic Control Negative Control Codeword Negative Control Probe Unassigned
+#>   Codeword
 #> spatialCoords names(2) : x_centroid y_centroid
 #> imgData names(0):
 ```
@@ -231,7 +232,8 @@ TENxXenium(xeniumOut = outfold) |>
 #> colData names(13): cell_id transcript_counts ... segmentation_method sample_id
 #> reducedDimNames(0):
 #> mainExpName: Gene Expression
-#> altExpNames(5): Genomic Control Negative Control Codeword Negative Control Probe Unassigned Codeword Deprecated Codeword
+#> altExpNames(5): Genomic Control Negative Control Codeword Negative Control Probe Unassigned Codeword Deprecated
+#>   Codeword
 #> spatialCoords names(0) :
 #> imgData names(0):
 ```
@@ -248,14 +250,18 @@ shown below for completeness.
 # Session Info
 
 <details>
+
 <summary>
+
 Click to expand <code>sessionInfo()</code>
 </summary>
-<pre><code>R version 4.5.0 Patched (2025-04-15 r88148)
+
+<pre><code>R version 4.6.2 Patched (2026-12-02 r91021)
 Platform: x86_64-pc-linux-gnu
-Running under: Ubuntu 24.04.2 LTS
+Running under: Ubuntu 26.04.1 LTS
 &#10;Matrix products: default
-BLAS/LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+BLAS:   /usr/lib/x86_64-linux-gnu/blas/libblas.so.3.12.1 
+LAPACK: /usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3.12.1;  LAPACK version 3.12.0
 &#10;locale:
  [1] LC_CTYPE=en_US.UTF-8       LC_NUMERIC=C               LC_TIME=en_US.UTF-8        LC_COLLATE=en_US.UTF-8    
  [5] LC_MONETARY=en_US.UTF-8    LC_MESSAGES=en_US.UTF-8    LC_PAPER=en_US.UTF-8       LC_NAME=C                 
@@ -265,24 +271,23 @@ tzcode source: system (glibc)
 &#10;attached base packages:
 [1] stats4    stats     graphics  grDevices utils     datasets  methods   base     
 &#10;other attached packages:
- [1] BiocStyle_2.37.0            XeniumIO_1.1.1              TENxIO_1.11.1               SingleCellExperiment_1.31.0
- [5] SummarizedExperiment_1.39.0 Biobase_2.69.0              GenomicRanges_1.61.0        GenomeInfoDb_1.45.3        
- [9] IRanges_2.43.0              S4Vectors_0.47.0            BiocGenerics_0.55.0         generics_0.1.3             
-[13] MatrixGenerics_1.21.0       matrixStats_1.5.0           colorout_1.3-2             
+ [1] XeniumIO_1.7.0              TENxIO_1.16.0               SingleCellExperiment_1.36.0 SummarizedExperiment_1.44.0
+ [5] Biobase_2.74.1              GenomicRanges_1.66.0        Seqinfo_1.4.0               IRanges_2.48.0             
+ [9] S4Vectors_0.52.1            BiocGenerics_0.60.1         generics_0.1.4              MatrixGenerics_1.26.0      
+[13] matrixStats_1.6.0          
 &#10;loaded via a namespace (and not attached):
- [1] tidyselect_1.2.1         dplyr_1.1.4              blob_1.2.4               arrow_19.0.1.1           filelock_1.0.3          
- [6] fastmap_1.2.0            BiocFileCache_2.99.0     digest_0.6.37            lifecycle_1.0.4          RSQLite_2.3.9           
-[11] magrittr_2.0.3           compiler_4.5.0           rlang_1.1.6              tools_4.5.0              utf8_1.2.4              
-[16] yaml_2.3.10              knitr_1.50               VisiumIO_1.5.1           askpass_1.2.1            S4Arrays_1.9.0          
-[21] bit_4.6.0                curl_6.2.2               DelayedArray_0.35.1      abind_1.4-8              rsconnect_1.3.4         
-[26] withr_3.0.2              purrr_1.0.4              sys_3.4.3                grid_4.5.0               cli_3.6.5               
-[31] rmarkdown_2.29           crayon_1.5.3             rstudioapi_0.17.1        httr_1.4.7               tzdb_0.5.0              
-[36] rjson_0.2.23             BiocBaseUtils_1.11.0     DBI_1.2.3                cachem_1.1.0             assertthat_0.2.1        
-[41] parallel_4.5.0           BiocManager_1.30.25      XVector_0.49.0           vctrs_0.6.5              Matrix_1.7-3            
-[46] jsonlite_2.0.0           hms_1.1.3                bit64_4.6.0-1            archive_1.1.12           magick_2.8.6            
-[51] credentials_2.0.2        glue_1.8.0               codetools_0.2-20         BiocIO_1.19.0            UCSC.utils_1.5.0        
-[56] tibble_3.2.1             pillar_1.10.2            rappdirs_0.3.3           htmltools_0.5.8.1        openssl_2.3.2           
-[61] R6_2.6.1                 dbplyr_2.5.0             httr2_1.1.2              gert_2.1.5               vroom_1.6.5             
-[66] evaluate_1.0.3           lattice_0.22-7           readr_2.1.5              SpatialExperiment_1.19.0 memoise_2.0.1           
-[71] Rcpp_1.0.14              SparseArray_1.9.0        whisker_0.4.1            xfun_0.52                pkgconfig_2.0.3         </code></pre>
+ [1] rjson_0.2.23             xfun_0.64                httr2_1.3.0              lattice_0.23-1           tzdb_0.5.0              
+ [6] vctrs_0.7.4              tools_4.6.2              parallel_4.6.2           curl_8.3.0               tibble_3.3.1            
+[11] RSQLite_3.54.1           blob_1.3.0               pkgconfig_2.0.3          BiocBaseUtils_1.16.0     Matrix_1.7-8            
+[16] dbplyr_2.6.1             assertthat_0.2.1         lifecycle_1.0.5          compiler_4.6.2           BiocStyle_2.42.0        
+[21] codetools_0.2-20         htmltools_0.5.9          yaml_2.3.12              crayon_1.5.3             pillar_1.11.1           
+[26] DelayedArray_0.40.0      cachem_1.1.0             magick_2.9.1             abind_1.4-8              tidyselect_1.2.1        
+[31] digest_0.6.39            dplyr_1.2.1              purrr_1.3.0              arrow_26.0.1.1           fastmap_1.2.0           
+[36] grid_4.6.2               cli_3.6.6                SparseArray_1.14.0       magrittr_2.0.5           S4Arrays_1.14.3         
+[41] withr_3.0.3              readr_2.2.0              filelock_1.0.3           bit64_4.8.6              rmarkdown_2.32          
+[46] XVector_0.54.0           bit_4.6.0                otel_0.3.0               hms_1.1.4                SpatialExperiment_1.24.0
+[51] memoise_2.0.1            evaluate_1.0.5           knitr_1.52               BiocIO_1.24.0            BiocFileCache_3.4.0     
+[56] rlang_1.3.0              Rcpp_1.1.2               glue_1.8.1               DBI_1.4.0                BiocManager_1.30.28     
+[61] VisiumIO_1.10.0          jsonlite_2.0.0           vroom_1.7.1              R6_2.6.1                </code></pre>
+
 </details>
